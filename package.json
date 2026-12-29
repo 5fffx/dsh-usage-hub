@@ -1,0 +1,69 @@
+{
+    "name": "dsh-usage-hub",
+    "version": "1.0.0",
+    "description": "DeepSeek Harness usage dashboard with local token history, model breakdown, and balance queries for DeepSeek, Kimi, StepFun and MiniMax.",
+    "type": "module",
+    "main": "./lib/index.js",
+    "license": "MIT",
+    "author": "5fffx",
+    "contributors": [
+        "Kun Xiao (helloxkk) — upstream dsh-scope"
+    ],
+    "repository": {
+        "url": "git+https://github.com/5fffx/dsh-usage-hub.git",
+        "type": "git"
+    },
+    "homepage": "https://github.com/5fffx/dsh-usage-hub#readme",
+    "keywords": [
+        "dsh-plugin",
+        "deepseek-harness",
+        "token-usage",
+        "balance",
+        "usage-dashboard"
+    ],
+    "files": [
+        "lib/index.js",
+        "lib/client.js",
+        "cordis.patch.yml",
+        "README.md",
+        "LICENSE",
+        "NOTICE.md",
+        "THIRD-PARTY.txt",
+        "LICENSES"
+    ],
+    "exports": {
+        "./client": "./lib/client.js",
+        "./package.json": "./package.json",
+        ".": "./lib/index.js"
+    },
+    "engines": {
+        "dsh": "0.4.0-rc.1"
+    },
+    "dsh": {
+        "bundle": {
+            "patch": "./cordis.patch.yml"
+        },
+        "client": {
+            "platform": "web",
+            "inject": [
+                "@deepseek-ai/dsh-client-locale",
+                "@deepseek-ai/dsh-client-runtime",
+                "@deepseek-ai/dsh-client-ui-conversation"
+            ]
+        }
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "test": "node --test test/hub.test.mjs",
+        "check": "node --check lib/client.js && node --check lib/index.js && node --test test/hub.test.mjs"
+    },
+    "devDependencies": {
+        "esbuild": "0.25.12",
+        "recharts": "3.10.1",
+        "react": "18.3.1",
+        "react-dom": "18.3.1",
+        "react-is": "18.3.1",
+        "prettier": "3.6.2",
+        "react-test-renderer": "18.3.1"
+    }
+}

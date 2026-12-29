@@ -1,0 +1,15 @@
+node_modules/
+*.log
+*.tgz
+.env*
+*.exe
+*.dll
+*.pdb
+**/profiles/
+**/temp/
+*.zip
+*.sqlite*
+*.db*
+.vscode/
+bin/
+obj/
