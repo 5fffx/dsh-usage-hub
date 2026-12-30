@@ -439,7 +439,7 @@ const import_lib = require("recharts");
  * labels those keys, so pinning the arithmetic to UTC avoids a class of
  * off-by-one bugs around DST without needing a timezone at all.
  *
- * @module dsh-usage-hub/statsModel
+ * @module dsh-usage-hub-5fffx/statsModel
  */
 const DAY_MS = 864e5;
 /** Selectable windows, in days. */
@@ -676,7 +676,7 @@ function buildMonthSpans(columns, formatMonth) {
  * Everything routes through `Intl`, so zh renders 万/亿 and en renders K/M/B
  * from the same call — no per-locale string tables to keep in sync.
  *
- * @module dsh-usage-hub/statsFormat
+ * @module dsh-usage-hub-5fffx/statsFormat
  */
 /** Compact number via Intl (`1.2万` / `12.3K`), em dash when not finite. */
 function formatCompactNumber(locale, value) {
@@ -849,7 +849,7 @@ function useRemote(path, cache) {
  * single fetch. The refresh control is reported upward so the panel header
  * can host it beside the title.
  */
-const DAYS_PATH = "/api/dsh-usage-hub/days";
+const DAYS_PATH = "/api/dsh-usage-hub-5fffx/days";
 const RANGES = Object.keys(RANGE_DAYS);
 /** Survives remounts so reopening the panel does not replay the placeholder. */
 const usageCache = { value: null };
@@ -1730,7 +1730,7 @@ function useRecharge(refresh) {
     }, []);
     const [note, setNote] = react.useState("");
     const mounted = react.useRef(false);
-    const endpoint = (id) => "/api/dsh-usage-hub/recharge/" + id;
+    const endpoint = (id) => "/api/dsh-usage-hub-5fffx/recharge/" + id;
     async function request(id, method) {
         const response = await fetch(endpoint(id), {
             method,
@@ -1874,7 +1874,7 @@ function ProviderPanel({ onRefreshState }) {
             });
         if (queryWallets)
             for (const [id] of scopeVendors) {
-                request("/api/dsh-usage-hub/provider/" + id)
+                request("/api/dsh-usage-hub-5fffx/provider/" + id)
                     .catch((err) => ({
                         error: control.signal.aborted
                             ? "查询超时"
@@ -2290,11 +2290,11 @@ const en = {
     "balance.topUpLink": "Top up",
 };
 /** Locale namespace owned by this plugin. */
-const NS = "dsh-usage-hub";
+const NS = "dsh-usage-hub-5fffx";
 //#endregion
 //#region src/client/style.js
 /** Plugin identity used for the style tag and slot ids. */
-const ID = "dsh-usage-hub";
+const ID = "dsh-usage-hub-5fffx";
 /**
  * All classes are `duh-` prefixed (deepseek context lens) to stay collision
  * free inside the host page. Colors reference the harness design-platform
@@ -2690,7 +2690,7 @@ const CSS = `
 //#endregion
 //#region src/client/index.js
 /**
- * dsh-usage-hub — browser client half.
+ * dsh-usage-hub-5fffx — browser client half.
  *
  * Two UI contributions, one data flow each:
  *   1. `conversation.session.header.actions` (session scope) — ContextLens:
@@ -2714,13 +2714,13 @@ function apply(ctx) {
                 zh,
                 en,
             }),
-        "dsh-usage-hub: dictionaries"
+        "dsh-usage-hub-5fffx: dictionaries"
     );
     ctx.slots.inject("conversation.session.header.actions", () =>
         ctx.slots.register(
             {
                 name: "conversation.session.header.actions",
-                id: "dsh-usage-hub",
+                id: "dsh-usage-hub-5fffx",
                 order: 30,
                 locale: NS,
             },
@@ -2731,7 +2731,7 @@ function apply(ctx) {
         ctx.slots.register(
             {
                 name: "settings.section",
-                id: "dsh-usage-hub-settings",
+                id: "dsh-usage-hub-5fffx-settings",
                 label: () => "用量中心",
                 order: 31,
                 locale: NS,

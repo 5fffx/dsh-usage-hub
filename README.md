@@ -6,7 +6,11 @@
 
 ## 安装与卸载
 
-用 DSH CLI 为桌面端安装 GitHub 上的版本。
+使用桌面端内置的 DSH CLI（Windows 为安装目录中的 `resources/runtime/cli/bin/dsh.cmd`），或在桌面端插件管理界面安装 GitHub 上的版本。独立安装包名为 `dsh-usage-hub-5fffx`，仓库与显示名称保持不变。
+
+如果先前已经安装本仓库的旧版（包名 `dsh-usage-hub`），请先确认来源确实为 `5fffx/dsh-usage-hub`，卸载它并重启，再安装新版。原本地统计缓存及可选窗口数据路径保持不变；请勿将旧版与新版同时启用。其他作者发布的同名包不属于本项目。
+
+先启动桌面端一次以初始化配置，再从托盘完整退出。对于命令行，使用桌面端自带的 `dsh`（而非 npm 安装的 CLI）；详见 [DSH 0.4.0-rc.1 桌面端文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.0-rc.1/apps/desktop/README.md#bundled-command-runtime)。
 
 ```sh
 dsh plugin --profile desktop add github:5fffx/dsh-usage-hub --ignore-scripts
@@ -15,13 +19,19 @@ dsh plugin --profile desktop add github:5fffx/dsh-usage-hub --ignore-scripts
 安装后从托盘完整退出 DSH，再重新打开。也可以先下载仓库，把下面的绝对路径换成本机仓库路径，使用本地链接安装。两种方式选一种即可。
 
 ```sh
-dsh plugin --profile desktop add "dsh-usage-hub@link:/absolute/path/to/dsh-usage-hub" --ignore-scripts
+dsh plugin --profile desktop add "dsh-usage-hub-5fffx@link:/absolute/path/to/dsh-usage-hub" --ignore-scripts
 ```
 
 原版也提供会话上下文按钮。若看到两个类似的按钮，可在插件设置中停用其中一个插件。卸载用量中心后重启 DSH。
 
 ```sh
-dsh plugin --profile desktop remove dsh-usage-hub
+dsh plugin --profile desktop remove dsh-usage-hub-5fffx
+```
+
+网页端（npm 安装的 DSH CLI）请使用 `--profile web`，例如：
+
+```sh
+dsh plugin --profile web add github:5fffx/dsh-usage-hub --ignore-scripts
 ```
 
 ## 两个页面各看什么

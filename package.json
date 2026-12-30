@@ -1,5 +1,5 @@
 {
-    "name": "dsh-usage-hub",
+    "name": "dsh-usage-hub-5fffx",
     "version": "1.0.0",
     "description": "DeepSeek Harness usage dashboard with local token history, model breakdown, and balance queries for DeepSeek, Kimi, StepFun and MiniMax.",
     "type": "module",

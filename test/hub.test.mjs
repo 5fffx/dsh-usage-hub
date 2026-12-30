@@ -52,12 +52,18 @@ async function call(path, options = {}) {
         headers: { host: "localhost:4567", "x-usage-hub-panel": "providers", ...options.headers },
         ...options.params,
     };
-    const handler = routes.get("/api/dsh-usage-hub/" + path).handler;
+    const handler = routes.get("/api/dsh-usage-hub-5fffx/" + path).handler;
     await handler(req, res, options.peer ?? true);
     return ready;
 }
 test("distinct bundle and five authenticated routes", () => {
-    assert.equal(name, "dsh-usage-hub");
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    assert.equal(pkg.name, "dsh-usage-hub-5fffx");
+    assert.equal(name, pkg.name);
+    const patch = readFileSync(new URL("../cordis.patch.yml", import.meta.url), "utf8");
+    assert.match(patch, /^\s*name: dsh-usage-hub-5fffx$/m);
+    assert.match(patch, /^\s*- id: dsh-usage-hub-5fffx$/m);
+    assert.ok([...routes.keys()].every(path => path.startsWith("/api/dsh-usage-hub-5fffx/")));
     assert.equal(routes.size, 5);
     for (const row of routes.values()) assert.equal(row.auth, "required");
 });
@@ -105,6 +111,7 @@ test("usage is local and the final event replaces the streamed sample", async ()
     for (let n = 0; n < 2; n++) {
         const out = await collectUsage(ctx);
         assert.equal(out.days[0].tokens, 17);
+        assert.doesNotThrow(() => readFileSync(join(home, "storages", "dsh-usage-hub-cache.json")));
         assert.equal(out.days[0].models[0].model, "stepfun/demo");
     }
 });
@@ -211,6 +218,7 @@ test("settings panel renders and only checks wallets after a click", async (t) =
     assert.equal(count(), 0);
     await act(async () => button("向已配置的服务商查询余额").props.onClick());
     assert.equal(count(), 4);
+    assert.ok(requested.every(path => path.startsWith("/api/dsh-usage-hub-5fffx/")));
     assert.equal(
         tree.root.findAllByType("b").filter((b) => b.children.includes("42.00")).length,
         4
